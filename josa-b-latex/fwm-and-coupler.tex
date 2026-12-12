@@ -14,14 +14,13 @@
 \begin{document}
 \title{Elliptic complex-envelope solutions and normal forms for four-wave mixing and coherent couplers}
 \author{Graham Hesketh\authormark{*}}
-\address{Independent researcher, United Kingdom}
+\address{Opsmorph Limited, London, UK}
 \email{\authormark{*}gdh1e10@gmail.com}
 \begin{abstract*}
 We reconstruct exact complex envelopes for continuous-wave four-wave mixing in Weierstrass functions, exposing their zeros, poles and branching and identifying their genus-one Baker--Akhiezer factors.
 This representation connects the optical solutions to elliptic spectral theory and makes visible the analytic multipliers used in two transformations of the full mode equations.
 First, gauges and a local normalisation yield a parameter-free meromorphic four-wave-mixing system; within this class of square-root normalisations, the power-exchange equation keeps its form in the original propagation variable only at total interaction degree four.
 Second, a degenerate member of that system projects onto a reciprocally gauged asymmetric coherent coupler, whose envelopes are reconstructed explicitly.
-Numerical comparisons and symbolic checks validate representative solutions and transformations.
 \end{abstract*}
 
 \section{Introduction}
@@ -29,6 +28,7 @@ Four-wave mixing (FWM) and nonlinear coherent coupling provide optical settings 
 In nonlinear fibres, Kerr-mediated FWM supports wavelength conversion, parametric amplification, optical signal processing and quantum light generation \cite{agrawalNonlinearFiberOptics2019,marhicFiberOpticalParametric2007}, including amplitude regeneration \cite{bottrillOptimisationAmplitudeLimiters2016} and reconfigurable optical activation functions \cite{yangReconfigurableOpticalNonlinear2026}.
 The coherent coupler describes power-dependent exchange between evanescently coupled Kerr waveguide modes \cite{jensenNonlinearCoherentCoupler1982}.
 
+Closed-form continuous-wave solutions of both systems have a long history; we recall those closest to the present work.
 In a dispersionless Kerr medium, self-phase modulation of the total field gives an exact solution in terms of Bessel functions for copropagating waves and all their mixing products \cite{lichtmanExactSolutionFourwave1987}.
 Elliptic solutions for continuous-wave FWM powers, including pump depletion, are established \cite{chenFourphotonParametricMixing1989,chenFourwaveMixingOptical1989}, together with closed-form phases involving elliptic integrals of the third kind \cite{marhicAnalyticSolutionsPhases2013}.
 For symmetric Kerr couplers, Stokes-space and Duffing reductions determine the powers and phase-invariant field products \cite{dainoStabilityAnalysisNonlinear1985}, while individual phase shifts have been obtained for general two-input excitation \cite[Sections~2--5]{pengIntensitydependentPhaseShifts1990}.
@@ -71,10 +71,10 @@ On the physical fibre slice,
 \begin{equation}
 v_j=-is_j u_j^*,\qquad
 u_jv_j=-is_j\frac{T^2}{\omega_j}|A_j|^2,
-\qquad s_1=s_2=1,\quad s_3=s_4=-1.
+\qquad s_1=s_2=1,\quad s_3=s_4=-1,
 \label{eq:physical-real-slice}
 \end{equation}
-where $T$ is the normalisation scale in \externaleqref{S-eq:T-def}.
+where $T$ is the normalisation scale in Supplement~1, Eq.~\externaleqref{S-eq:T-def}.
 The modal products are therefore scaled, purely imaginary optical powers on this slice.
 For physical coefficients, $\sum_j a_j=i\Delta k$.
 The canonical Hamiltonian is
@@ -136,7 +136,7 @@ where $w(z)=\wp(z-z_0;g_2,g_3)$.
 Fixing initial data still requires inversion of $\wp$; specifying both $\wp$ and $\wp'$ fixes the sheet, modulo the period lattice.
 The points $z_0\pm z_1$ are the poles of $\rho$, and $\mu_j$ is selected by $\rho(\mu_j)=\gamma_j$, $\rho'(\mu_j)=Q(\gamma_j)$, so that $v_j$ vanishes there and $u_j$ vanishes at $2z_0-\mu_j$.
 The sign of $\sqrt{d_4}$ fixes the $z_1$ convention.
-Explicit signed-point data are given in \externaleqref{S-eq:wp-points} of Supplement~1.
+Explicit signed-point data are given in Supplement~1, Eq.~\externaleqref{S-eq:wp-points}.
 The modal powers follow as
 \begin{align}
 u_j{\left(z\right)} v_j{\left(z\right)} &= \rho(\mu_j) - \rho(z) \notag \\
@@ -158,13 +158,18 @@ Direct substitution of \eqref{eq:ham-uv}, \eqref{eq:duv_j}, \eqref{eq:uvj-gam-rh
 where the right-hand side is expressed purely in terms of $\rho$ and its derivative $\rho'$.
 This logarithmic derivative form is advantageous because it can be integrated directly to yield solutions in terms of Weierstrass $\sigma$ functions, as we now show.
 
-Substitute the elliptic powers \eqref{eq:uv-wp} into the logarithmic derivatives \eqref{eq:dlog-u-v-rho} and use
+Substitute the elliptic powers \eqref{eq:uv-wp} into the logarithmic derivatives \eqref{eq:dlog-u-v-rho} and use the identities for the Weierstrass zeta and sigma functions \cite[Chap.~20]{whittakerCourseModernAnalysis2021}
 \begin{equation}
 \frac{\wp'(x)}{\wp(x)-\wp(y)}=\zeta(x+y)+\zeta(x-y)-2\zeta(x),
 \qquad \zeta(x)=\frac{d}{dx}\log\sigma(x).
 \label{eq:wp-zeta-identity}
 \end{equation}
-With the constants $r_{0,j}$ and $r_{1,j}$ defined after \eqref{eq:u-v-quartic}, the result is a sum of zeta functions:
+With the constants
+\begin{align}
+r_{0,j} &= {\Lambda}_{0,j} + {\Lambda}_{1,j} {\lambda}_{1} - \frac{2 \zeta{\left(z_{1} \right)} {\Lambda}_{1,j}}{\sqrt{{d}_{4}}} - \frac{\zeta{\left({\mu}_{j} - z_{0} - z_{1}\right)}}{2} - \frac{\zeta{\left({\mu}_{j} - z_{0} + z_{1}\right)}}{2}, \notag\\
+r_{1,j} &= \frac{{\Lambda}_{1,j}}{\sqrt{{d}_{4}}}, \notag
+\end{align}
+the result is a sum of zeta functions:
 \begin{align}
 \frac{u_j'}{u_j}&=\zeta(z-2z_0+\mu_j)+\left(r_{1,j}-\tfrac12\right)\zeta(z-z_0+z_1)-\left(r_{1,j}+\tfrac12\right)\zeta(z-z_0-z_1)+r_{0,j},\notag\\
 \frac{v_j'}{v_j}&=\zeta(z-\mu_j)-\left(r_{1,j}+\tfrac12\right)\zeta(z-z_0+z_1)+\left(r_{1,j}-\tfrac12\right)\zeta(z-z_0-z_1)-r_{0,j}.
@@ -176,12 +181,7 @@ Performing the integration and taking exponentials gives the first main result o
 u_j{\left(z\right)} &= \frac{\alpha_j\,\sqrt{W_j} \,\sigma{\left(z - 2 z_{0} + {\mu}_{j} \right)} \exp\left(z {r}_{0,j} + \log{\left(\frac{\sigma{\left(z - z_{0} + z_{1} \right)}}{\sigma{\left(z - z_{0} - z_{1} \right)}} \right)} {r}_{1,j}\right)}{\sqrt{\wp{\left(z_{1} \right)} - \wp{\left(z - z_{0} \right)}} \sigma{\left({\mu}_{j} - z_{0}\right)} \sigma{\left(z - z_{0} \right)}}, \notag \\[12pt]
 v_j{\left(z\right)} &= \frac{\sqrt{W_j} \, \sigma{\left(z - {\mu}_{j} \right)} \exp\left(- z {r}_{0,j} - \log{\left(\frac{\sigma{\left(z - z_{0} + z_{1} \right)}}{\sigma{\left(z - z_{0} - z_{1} \right)}} \right)} {r}_{1,j} \right)}{\alpha_j\,\sqrt{\wp{\left(z_{1} \right)} - \wp{\left(z - z_{0} \right)}} \sigma{\left({\mu}_{j} - z_{0}\right)} \sigma{\left(z - z_{0} \right)}} \label{eq:u-v-quartic}
 \end{align}
-where roots and logarithms are continued consistently on a simply connected chart from the initial data at $z=0$, $\alpha_j$ is the integration constant that can be fixed by initial conditions to capture any phase offset between a mode and its conjugate, and the other constants are:
-\begin{align}
-W_j &= \gamma_j-\lambda_1, \\[6pt]
-r_{0,j} &= {\Lambda}_{0,j} + {\Lambda}_{1,j} {\lambda}_{1} - \frac{2 \zeta{\left(z_{1} \right)} {\Lambda}_{1,j}}{\sqrt{{d}_{4}}} - \frac{\zeta{\left({\mu}_{j} - z_{0} - z_{1}\right)}}{2} - \frac{\zeta{\left({\mu}_{j} - z_{0} + z_{1}\right)}}{2}, \\[6pt]
-r_{1,j} &= \frac{{\Lambda}_{1,j}}{\sqrt{{d}_{4}}}.
-\end{align}
+where $W_j=\gamma_j-\lambda_1$, roots and logarithms are continued consistently on a simply connected chart from the initial data at $z=0$, and $\alpha_j$ is the integration constant that can be fixed by initial conditions to capture any phase offset between a mode and its conjugate.
 The four $\alpha_j$ are constrained: their product is fixed by $2\prod_j u_j(0)=\rho'(0)+Q(\rho(0))$.
 Thus the continuous constants comprise three independent $\gamma_j$, the Hamiltonian, $z_0$, and three independent envelope constants, giving eight complex parameters, as required.
 The definitions also give $\sum_j\Lambda_{1,j}=\sum_jr_{1,j}=0$, so the logarithmic factors cancel from the complete mode products.
@@ -247,8 +247,13 @@ Set $u_j=\hat u_j e^{-\phi_j}$, $v_j=\hat v_j e^{\phi_j}$ with
 \phi_j(z)=-\left(\Lambda_{0,j}+\frac{b_1}{4}+b_2\gamma_j\right)z-\Lambda_{1,j}\int_0^z\rho(z')\,dz'.
 \label{eq:gauge-phases}
 \end{equation}
-Since $\sum_j\Lambda_{0,j}=-b_1$ and $\sum_j\gamma_j=\sum_j\Lambda_{1,j}=0$, $\sum_j\phi_j=0$, preserving all modal and interaction products, and $\phi_j'$ removes the mode-dependent part of the phase term in \eqref{eq:uv-system}.
-By \eqref{eq:uv-wp} and \eqref{eq:wp-zeta-identity}, $\int_0^z\rho\,dz'=\lambda_1z+\{\log[\sigma(z-z_0+z_1)/\sigma(z-z_0-z_1)]-2\zeta(z_1)(z-z_0)\}/\sqrt{d_4}$ up to a constant, so the gauge removes exactly the logarithmic factor in \eqref{eq:u-v-quartic}, giving
+The gauge phases sum to zero, $\sum_j\phi_j=0$, because $\sum_j\Lambda_{0,j}=-b_1$ and $\sum_j\gamma_j=\sum_j\Lambda_{1,j}=0$.
+Hence all modal and interaction products are preserved, while $\phi_j'$ removes the mode-dependent part of the phase term in \eqref{eq:uv-system}.
+By \eqref{eq:uv-wp} and \eqref{eq:wp-zeta-identity},
+\begin{equation*}
+\int_0^z\rho\,dz'=\lambda_1z+\frac{1}{\sqrt{d_4}}\left[\log\frac{\sigma(z-z_0+z_1)\,\sigma(z_0+z_1)}{\sigma(z-z_0-z_1)\,\sigma(z_0-z_1)}-2\zeta(z_1)z\right],
+\end{equation*}
+so the gauge removes exactly the logarithmic factor in \eqref{eq:u-v-quartic}, giving
 \begin{align}
 \frac{\mathrm{d}}{\mathrm{d}z} \hat{u}_j &= \left(b_1 - 2b_2\hat{u}_j \hat{v}_j \right) \frac{\hat{u}_j}{4} + \prod\limits_{k=1, k \ne j}^{4} \hat{v}_k \notag \\
 \frac{\mathrm{d}}{\mathrm{d}z} \hat{v}_j &= -\left(b_1 - 2b_2\hat{u}_j \hat{v}_j\right) \frac{\hat{v}_j}{4} - \prod\limits_{k=1, k \ne j}^{4} \hat{u}_k \label{eq:uv-hat-system}
@@ -443,7 +448,7 @@ r_{1,2}-\frac12=-\frac{a_{1,1}-a_{2,2}}{a_{1,1}+2a_{1,2}+a_{2,2}}.
 \label{cc:eq:branch-asymmetry}
 \end{equation}
 
-Thus unequal self-phase coefficients generically yield branching under complex continuation; unequal propagation constants alone do not.
+Thus unequal self-phase coefficients, $a_{1,1}\ne a_{2,2}$, generically yield branching under complex continuation; unequal propagation constants, $a_1\ne a_2$, alone do not.
 This concerns the complexified propagation variable; physical fields remain smooth along a regular real propagation path, with logarithms continued along that path.
 Jensen's symmetric case has $b_1=0$ and $r_{1,j}=1/2$, so the logarithmic factor disappears and the envelopes are meromorphic.
 The coupler Hamiltonian product relation can also be written using the four-point Frobenius--Stickelberger determinant formula, derived in Supplement~1, Section~\ref*{S-cc:app:fs-det-ham-proof}.
@@ -543,7 +548,7 @@ Logarithms in the reconstruction are continued along the sampled path by phase u
 The principal-branch diagnostic $\phi_j=\log(u_j/v_j)/(2i)$, used in some plots, is distinct from the earlier gauge exponent; physical powers and phases are recovered through the field maps.
 
 \subsection{Physical four-wave mixing}
-Figure~\ref{fig:case2-plot1} compares reconstructed optical powers and phases with direct integration of \externaleqref{S-eq:fwm-system}.
+Figure~\ref{fig:case2-plot1} compares reconstructed optical powers and phases with direct integration of Supplement~1, Eq.~\externaleqref{S-eq:fwm-system}.
 The illustrative fibre uses input powers $(1,8.5,0.4,0.01)$ W, common effective area $10\,\mu\mathrm m^2$, and dispersion $\beta^{(2)}=-30\,\mathrm{ps}^2/\mathrm{km}$.
 With offsets $(-\Omega,\Omega,-3\Omega,3\Omega)$ and $\Omega=2\pi\times100$ GHz, it has $\Delta k\simeq-9.47\times10^{-2}\,\mathrm m^{-1}$ and spans two exchange periods over $117.5$ m.
 The maximum complex-field discrepancy divided by the maximum sampled field amplitude is approximately $2\times10^{-11}$.
@@ -551,7 +556,7 @@ The complete inputs and field map are in Supplement~1, Sections~\ref*{S-app:case
 \begin{figure}[H]
 \centering
 \includegraphics[width=1.0\textwidth]{plots/case2_plot_1.pdf}
-\caption{\textbf{A} Intensity $\mathcal{P}_j=|A_j|^2$, and \textbf{B} phase $\phi_j$ of physical field amplitudes: analytic solution \eqref{eq:u-v-quartic} converted via \externaleqref{S-eq:u-v-A} (dashed lines) compared with numerical integration (symbols).}
+\caption{\textbf{A} Intensity $\mathcal{P}_j=|A_j|^2$, and \textbf{B} phase $\phi_j$ of physical field amplitudes: analytic solution \eqref{eq:u-v-quartic} converted via Supplement~1, Eq.~\externaleqref{S-eq:u-v-A} (dashed lines) compared with numerical integration (symbols).}
 \label{fig:case2-plot1}
 \end{figure}
 
@@ -563,7 +568,7 @@ To test unequal coefficients on the physical slice, consider the normalised fiel
 \label{cc:eq:asymmetric-physical}
 \end{equation}
 with $\beta_1=0.3$, $\beta_2=-0.2$, $G_{1,1}=1.2$, $G_{2,2}=0.7$, and $G_{1,2}=G_{2,1}=0.25$.
-The fields are mapped as in \externaleqref{S-cc:eq:uv-to-jensen}, with $a_1=-i\beta_1$, $a_2=i\beta_2$, $a_{j,j}=iG_{j,j}$ and $a_{1,2}=-iG_{1,2}$.
+The fields are mapped as in Supplement~1, Eq.~\externaleqref{S-cc:eq:uv-to-jensen}, with $a_1=-i\beta_1$, $a_2=i\beta_2$, $a_{j,j}=iG_{j,j}$ and $a_{1,2}=-iG_{1,2}$.
 We take $A_1(0)=0.9+0.2i$ and $A_2(0)=0.3-0.1i$.
 Figure~\ref{cc:fig:asymmetric-physical} compares the reconstructed optical powers and relative phase with direct integration of \eqref{cc:eq:asymmetric-physical} over $0\le z\le8$.
 The maximum absolute error in either complex field at the 501 sampled points is $3.3\times10^{-13}$.
@@ -596,7 +601,7 @@ Numerical comparisons and symbolic checks validate the reconstructed solutions, 
 The Baker--Akhiezer representation thus supplies a common function-theoretic foundation for the envelope reconstruction and its two mode-level applications in nonlinear optics.
 
 \begin{backmatter}
-\bmsection{Acknowledgments} The author thanks Maria Dimou for a careful read of the manuscript.
+\bmsection{Acknowledgments} This work was supported by Opsmorph Limited. The author thanks Maria Dimou for a careful read of the manuscript.
 \bmsection{Disclosures} The author declares no conflicts of interest.
 \bmsection{Data availability} The symbolic derivations and numerical validation code supporting this work are available in Ref.~\cite{heskethFWMAndCouplerPaper}: the author's original Jupyter notebooks with \emph{SymPy} derivations \cite{meurerSymPySymbolicComputing2017} in \nolinkurl{code/notebooks/}, and additional AI-generated numerical checks, including the randomised parameter sweep, in \nolinkurl{code/ai_numerical_checks/}. Additional formulas and numerical inputs are provided in Supplement~1.
 \bmsection{AI declaration} GPT-6.1 Sol (OpenAI) and Claude Opus 5.5 (Anthropic) were used to assist with editing existing manuscript writing and to generate additional numerical checks of the author's results, in \nolinkurl{code/ai_numerical_checks/} of Ref.~\cite{heskethFWMAndCouplerPaper}. All derivations, symbolic assertion checks and plotting code were written by the author in the notebooks in \nolinkurl{code/notebooks/}.
