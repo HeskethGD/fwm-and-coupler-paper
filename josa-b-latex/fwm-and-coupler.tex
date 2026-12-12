@@ -29,6 +29,7 @@ Four-wave mixing (FWM) and nonlinear coherent coupling provide optical settings 
 In nonlinear fibres, Kerr-mediated FWM supports wavelength conversion, parametric amplification, optical signal processing and quantum light generation \cite{agrawalNonlinearFiberOptics2019,marhicFiberOpticalParametric2007}, including amplitude regeneration \cite{bottrillOptimisationAmplitudeLimiters2016} and reconfigurable optical activation functions \cite{yangReconfigurableOpticalNonlinear2026}.
 The coherent coupler describes power-dependent exchange between evanescently coupled Kerr waveguide modes \cite{jensenNonlinearCoherentCoupler1982}.
 
+In a dispersionless Kerr medium, self-phase modulation of the total field gives an exact solution in terms of Bessel functions for copropagating waves and all their mixing products \cite{lichtmanExactSolutionFourwave1987}.
 Elliptic solutions for continuous-wave FWM powers, including pump depletion, are established \cite{chenFourphotonParametricMixing1989,chenFourwaveMixingOptical1989}, together with closed-form phases involving elliptic integrals of the third kind \cite{marhicAnalyticSolutionsPhases2013}.
 For symmetric Kerr couplers, Stokes-space and Duffing reductions determine the powers and phase-invariant field products \cite{dainoStabilityAnalysisNonlinear1985}, while individual phase shifts have been obtained for general two-input excitation \cite[Sections~2--5]{pengIntensitydependentPhaseShifts1990}.
 Asymmetric couplers with unequal propagation constants and Kerr coefficients have been treated through conserved quantities, power-flow portraits and quadratures \cite[Section~3.B and Appendix~A]{snyderPhysicsNonlinearFiber1991}.
@@ -47,9 +48,9 @@ Their Baker--Akhiezer factors connect the optical solutions to elliptic spectral
 The contribution is the use of complex-envelope reconstruction to expose analytic data and establish relationships between complete mode equations.
 The results developed here are:
 \begin{enumerate}
-\item Complex-envelope reconstruction and its genus-one Baker--Akhiezer structure (Section~\ref{sec:fwm-solution}). The sigma representation exhibits the zeros, poles and local exponents, separates the Baker--Akhiezer factors and their branching multipliers, and identifies the associated Lam\'e equation.
-\item A local, form-preserving transformation of generic quartic FWM trajectories to one parameter-free meromorphic system (Section~\ref{sec:coord-transforms}). Total interaction degree four distinguishes preservation of the power-exchange equation within the stated class of square-root normalisations, and the complete transformed mode equations retain the interaction structure.
-\item A nonlinear ratio projection from a degenerate member of that four-mode system onto a reciprocally gauged asymmetric coupler, with explicit matching of the conserved quantities (Section~\ref{cc:sec:coord-transforms}). The coupler envelope solution also identifies the role of self-phase asymmetry in complex-plane branching.
+\item Complex-envelope reconstruction and its genus-one Baker--Akhiezer structure (Section~\ref{sec:fwm-solution}). The sigma representation exhibits zeros, poles and local exponents, separates the Baker--Akhiezer factors from their branching multipliers, and identifies the Lam\'e equation.
+\item A local, form-preserving transformation of generic quartic FWM trajectories to one parameter-free meromorphic system (Section~\ref{sec:coord-transforms}). Total interaction degree four distinguishes preservation of the power-exchange equation within the stated class of square-root normalisations, and the transformed mode equations keep their full interaction structure.
+\item A nonlinear ratio projection from a degenerate member of that four-mode system onto a reciprocally gauged asymmetric coupler, with explicit matching of conserved quantities (Section~\ref{cc:sec:coord-transforms}). The coupler envelopes link self-phase asymmetry to complex-plane branching.
 \end{enumerate}
 The envelope representation supplies the analytic visibility used in the normalisation and projection, providing two applications of the solution's function-theoretic structure.
 Section~\ref{sec:num-val} validates the solutions and projection numerically; Supplement~1 contains the expanded algebra, spectral identities, parameter data and Frobenius--Stickelberger representations.
@@ -58,7 +59,7 @@ Section~\ref{sec:num-val} validates the solutions and projection numerically; Su
 We reconstruct the complex FWM envelopes from the conservation laws to expose the analytic factors that generate the normalisation and projection in Sections~\ref{sec:coord-transforms} and \ref{cc:sec:coord-transforms}.
 
 \subsection{Model and conservation laws}\label{sec:fwm-model}
-We consider the scalar continuous-wave fibre model with pump depletion, self-phase and cross-phase modulation, and phase mismatch $\Delta k=-\beta_1-\beta_2+\beta_3+\beta_4$ \cite{agrawalNonlinearFiberOptics2019,stolenParametricAmplificationFrequency1982}.
+We consider the lossless scalar continuous-wave fibre model for co-polarised waves with pump depletion, self-phase and cross-phase modulation, and phase mismatch $\Delta k=-\beta_1-\beta_2+\beta_3+\beta_4$ \cite{agrawalNonlinearFiberOptics2019,stolenParametricAmplificationFrequency1982}.
 The physical equations, overlap assumptions and explicit field normalisation are given in Supplement~1, Section~\ref*{S-supp:sec:physical}.
 With independent complex Hamiltonian variables $u_j,v_j$, they lead to the system
 \begin{align}
@@ -104,6 +105,7 @@ u_j(z) v_j(z) - u_k(z) v_k(z) = \gamma_j - \gamma_k.
 
 Choose $\sum_j\gamma_j=0$, so $\rho$ is minus the mean modal product.
 With $C_j=u_jv_j-u_4v_4$ for $j=1,2,3$, the quantities $H,C_1,C_2,C_3$ are generically independent and in involution; the complexified system is holomorphically Liouville integrable \cite{arnoldMathematicalMethodsClassical1989}.
+On the physical slice, $H$ and $iC_j=s_j|u_j|^2+|u_4|^2$ are real, in involution and have compact common level sets, so the physical system is also Liouville integrable in the real sense.
 The independence argument and parameter/initial-data definitions are given in Supplement~1, Sections~\ref*{S-supp:sec:elliptic-data}, \ref*{S-app:param-def-appendix} and \ref*{S-app:init-conds}.
 
 \subsection{Elliptic modal powers}\label{sec:mode-power}
@@ -121,7 +123,7 @@ with $a_0=H$. Then
 =d_4\prod_{l=1}^4(\rho-\lambda_l).
 \label{eq:drho-sqrd-3}
 \end{equation}
-For $d_4\ne0$ and a nonsingular elliptic curve $g_2^3-27g_3^2\ne0$, choose a simple root $\lambda_1$ and a local chart with nonzero denominators.
+For $d_4\ne0$ and a nonsingular elliptic curve $g_2^3-27g_3^2\ne0$ (singular curves: Supplement~1, Section~\ref*{S-supp:subsec:singular}), choose a simple root $\lambda_1$ and a local chart with nonzero denominators.
 A shift by $\lambda_1$, inversion and an affine scaling give the Weierstrass solution
 \begin{align}
 \rho{\left(z \right)} &= {\lambda}_{1} + \frac{d_4}{- 4 w{\left(z \right)} \prod_{l=1}^{3} {\Omega}_{l}  + \frac{d_4}{3} \sum_{l=1}^{3} {\Omega}_{l} }, \label{eq:rho-wp-1} \\
@@ -156,13 +158,19 @@ Direct substitution of \eqref{eq:ham-uv}, \eqref{eq:duv_j}, \eqref{eq:uvj-gam-rh
 where the right-hand side is expressed purely in terms of $\rho$ and its derivative $\rho'$.
 This logarithmic derivative form is advantageous because it can be integrated directly to yield solutions in terms of Weierstrass $\sigma$ functions, as we now show.
 
-Substitute the elliptic powers into these logarithmic derivatives and use
+Substitute the elliptic powers \eqref{eq:uv-wp} into the logarithmic derivatives \eqref{eq:dlog-u-v-rho} and use
 \begin{equation}
 \frac{\wp'(x)}{\wp(x)-\wp(y)}=\zeta(x+y)+\zeta(x-y)-2\zeta(x),
 \qquad \zeta(x)=\frac{d}{dx}\log\sigma(x).
+\label{eq:wp-zeta-identity}
 \end{equation}
-The result is a sum of zeta functions, whose integration gives sigma ratios and elementary exponential factors.
-The expanded derivatives are recorded in Supplement~1, Section~\ref*{S-supp:sec:elliptic-data}.
+With the constants $r_{0,j}$ and $r_{1,j}$ defined after \eqref{eq:u-v-quartic}, the result is a sum of zeta functions:
+\begin{align}
+\frac{u_j'}{u_j}&=\zeta(z-2z_0+\mu_j)+\left(r_{1,j}-\tfrac12\right)\zeta(z-z_0+z_1)-\left(r_{1,j}+\tfrac12\right)\zeta(z-z_0-z_1)+r_{0,j},\notag\\
+\frac{v_j'}{v_j}&=\zeta(z-\mu_j)-\left(r_{1,j}+\tfrac12\right)\zeta(z-z_0+z_1)+\left(r_{1,j}-\tfrac12\right)\zeta(z-z_0-z_1)-r_{0,j}.
+\label{eq:dlog-u-v-zeta}
+\end{align}
+The fully expanded derivatives are recorded in Supplement~1, Section~\ref*{S-supp:sec:elliptic-data}.
 Performing the integration and taking exponentials gives the first main result of this paper, the complete analytic solutions for the complex mode envelopes $u_j,v_j$ of continuous-wave four-wave mixing, without decomposition into amplitude and phase:
 \begin{align}
 u_j{\left(z\right)} &= \frac{\alpha_j\,\sqrt{W_j} \,\sigma{\left(z - 2 z_{0} + {\mu}_{j} \right)} \exp\left(z {r}_{0,j} + \log{\left(\frac{\sigma{\left(z - z_{0} + z_{1} \right)}}{\sigma{\left(z - z_{0} - z_{1} \right)}} \right)} {r}_{1,j}\right)}{\sqrt{\wp{\left(z_{1} \right)} - \wp{\left(z - z_{0} \right)}} \sigma{\left({\mu}_{j} - z_{0}\right)} \sigma{\left(z - z_{0} \right)}}, \notag \\[12pt]
@@ -208,13 +216,11 @@ For fixed $a$, $\Psi$ is meromorphic and quasiperiodic in $x$; in its spectral a
 These divisor and exponential data are the defining ingredients of the Baker--Akhiezer construction.
 
 With $x=z-z_0$ and $\nu_j=\mu_j-z_0$, the sigma ratios in \eqref{eq:u-v-quartic} are
-\begin{align}
-\frac{\sigma(x+\nu_j)}{\sigma(x)\sigma(\nu_j)}
-&=e^{x\zeta(\nu_j)}\Psi(x,\nu_j),\notag\\
-\frac{\sigma(x-\nu_j)}{\sigma(x)\sigma(\nu_j)}
-&=-e^{-x\zeta(\nu_j)}\Psi(x,-\nu_j).
+\begin{equation}
+\frac{\sigma(x\pm\nu_j)}{\sigma(x)\sigma(\nu_j)}
+=\pm e^{\pm x\zeta(\nu_j)}\Psi(x,\pm\nu_j).
 \label{eq:general-ba-factors}
-\end{align}
+\end{equation}
 Thus the general FWM envelopes consist of Baker--Akhiezer factors multiplied by the explicit square-root, logarithmic and exponential factors in \eqref{eq:u-v-quartic}.
 The square-root and logarithmic multipliers encode the branching described in Section~\ref{sec:cubic-case}.
 All four pairs share one elliptic curve, and their spectral arguments obey $\sum_{j=1}^4\nu_j\equiv0$ modulo its period lattice: the elliptic product $\prod_j u_j$ has zeros at $x=-\nu_j$ and double poles at $x=\pm z_1$, so Abel's divisor condition fixes this sum.
@@ -227,47 +233,51 @@ The Baker--Akhiezer factors satisfy the one-gap Lam\'e equation
 \end{equation}
 with spectral parameter $\wp(a)$ \cite[Eq.~(1.9)]{kricheverEllipticSolutionsNonlinear1994}.
 The same sigma-ratio and Abelian-exponential structure extends to higher genus; for example, the genus-two Baker function contains a shifted sigma ratio and second-kind Abelian integrals \cite[Eq.~(3.3)]{bradenBilinearRecurrencesAddition2005}.
-The optical envelopes therefore make the divisor and exponential data of integrable-systems functions explicit.
+These functions are classical; the conserved quantities fix the spectral points $\nu_j$ and each mode's phase change per exchange period (Supplement~1, Section~\ref*{S-supp:subsec:fwm-ba}).
 The separation in \eqref{eq:general-ba-factors} now motivates two applications: removing the branching multipliers to obtain the FWM normal form in Section~\ref{sec:coord-transforms}, and constructing the coupler projection in Section~\ref{cc:sec:coord-transforms}.
 
 \section{Normal form of four-wave mixing}\label{sec:coord-transforms}
 We use the factors exposed in Section~\ref{sec:elliptic-structure} to construct a parameter-free meromorphic system while preserving the full four-mode interaction structure.
-The construction acts locally on trajectories at fixed conserved quantities; the original parameters enter the transformed initial data and inverse reconstruction, and each target system is supplied with its Hamiltonian.
+The construction acts locally on trajectories at fixed conserved quantities; the original parameters enter the transformed initial data and inverse reconstruction, and each target system is supplied with its Hamiltonian, although the transformation itself is not canonical.
 The denominator $\sqrt{\wp(z_1)-\wp(z-z_0)}$ in \eqref{eq:u-v-quartic} suggests a local mode normalisation, while its fractional-power factor suggests a reciprocal gauge.
 
 \subsection{Gauge and local normalisation}\label{subsec:bar-coords}
-Set $u_j=\hat u_j e^{-\phi_j}$, $v_j=\hat v_j e^{\phi_j}$ with $\sum_j\phi_j=0$.
-The phases specified in Supplement~1, Section~\ref*{S-supp:sec:normalisation}, preserve all modal products, remove the mode-dependent logarithmic factors and give
+Set $u_j=\hat u_j e^{-\phi_j}$, $v_j=\hat v_j e^{\phi_j}$ with
+\begin{equation}
+\phi_j(z)=-\left(\Lambda_{0,j}+\frac{b_1}{4}+b_2\gamma_j\right)z-\Lambda_{1,j}\int_0^z\rho(z')\,dz'.
+\label{eq:gauge-phases}
+\end{equation}
+Since $\sum_j\Lambda_{0,j}=-b_1$ and $\sum_j\gamma_j=\sum_j\Lambda_{1,j}=0$, $\sum_j\phi_j=0$, preserving all modal and interaction products, and $\phi_j'$ removes the mode-dependent part of the phase term in \eqref{eq:uv-system}.
+By \eqref{eq:uv-wp} and \eqref{eq:wp-zeta-identity}, $\int_0^z\rho\,dz'=\lambda_1z+\{\log[\sigma(z-z_0+z_1)/\sigma(z-z_0-z_1)]-2\zeta(z_1)(z-z_0)\}/\sqrt{d_4}$ up to a constant, so the gauge removes exactly the logarithmic factor in \eqref{eq:u-v-quartic}, giving
 \begin{align}
 \frac{\mathrm{d}}{\mathrm{d}z} \hat{u}_j &= \left(b_1 - 2b_2\hat{u}_j \hat{v}_j \right) \frac{\hat{u}_j}{4} + \prod\limits_{k=1, k \ne j}^{4} \hat{v}_k \notag \\
 \frac{\mathrm{d}}{\mathrm{d}z} \hat{v}_j &= -\left(b_1 - 2b_2\hat{u}_j \hat{v}_j\right) \frac{\hat{v}_j}{4} - \prod\limits_{k=1, k \ne j}^{4} \hat{u}_k \label{eq:uv-hat-system}
 \end{align}
 
 Here $b_1$ is constant on the chosen power leaf and $b_2$ depends only on the original coefficients.
-For the local normalisation, put $\mathcal F(\rho)=\sum_l d_l\rho^l$ and choose a simple root $\lambda_1$ satisfying
+For the local normalisation, put $\mathcal F(\rho)=\sum_l d_l\rho^l$ and choose a simple root $\lambda_1$ of $\mathcal F$ satisfying
 \begin{equation}
 \lambda_1\ne0,\qquad d_5=\mathcal F'(\lambda_1)\ne0,\qquad
 q_1=Q(\lambda_1)\ne0.
 \end{equation}
-The root relation $q_1^2=4\prod_j(\gamma_j-\lambda_1)$ then ensures $\gamma_j-\lambda_1\ne0$ and $\chi=8q_1/d_5\ne0$.
-Set $h(z)=\lambda_1d_5/(\lambda_1-\rho(z))$ and choose a simply connected chart on which $h$ is finite and nonzero.
-The root branches are fixed compatibly by the initial data.
-The next transformation is
+Since $\mathcal F(\lambda_1)=0$, $q_1^2=4\prod_j(\gamma_j-\lambda_1)$, which ensures $\gamma_j-\lambda_1\ne0$ and $\chi=8q_1/d_5\ne0$.
+Set $h(z)=\lambda_1d_5/(\lambda_1-\rho(z))$ and choose a simply connected chart on which $h$ is finite and nonzero; $\sqrt h$ denotes the branch continued along the chart from $z=0$.
+With fixed constants $c_j$ satisfying $c_j^2=4\lambda_1(\gamma_j-\lambda_1)$, the next transformation is
 \begin{align}
-\hat{u}_j(z) &= 2 \sqrt{{\lambda}_{1} \left({\gamma}_{j} - {\lambda}_{1}\right)} \frac{\bar{u}_j(z) e^{-\theta_j z}}{\sqrt{h{\left(z \right)}}} \notag \\
-\hat{v}_j(z) &= 2 \sqrt{{\lambda}_{1} \left({\gamma}_{j} - {\lambda}_{1}\right)}  \frac{\bar{v}_j(z) e^{\theta_j z} }{\sqrt{h{\left(z \right)}}} \notag \\
+\hat{u}_j(z) &= \frac{c_j\bar{u}_j(z) e^{-\theta_j z}}{\sqrt{h(z)}},\qquad
+\hat{v}_j(z) = \frac{c_j\bar{v}_j(z) e^{\theta_j z}}{\sqrt{h(z)}}, \notag \\
 h{\left(z \right)} &= {d}_{5} - \sum_{l=1}^{4} \left({\gamma}_{l} - {\lambda}_{1}\right) \bar{u}_l \bar{v}_l = 4 {\lambda}_{1} \bar{u}_j \bar{v}_j - \frac{{\lambda}_{1}{d}_{5} }{{\gamma}_{j} - {\lambda}_{1}} \label{eq:hat-to-bar}
 \end{align}
 where the constants needed to evaluate the map are
 \begin{align}
 \chi&=\frac{8Q(\lambda_1)}{d_5},\qquad
-\varsigma=\frac{Q(\lambda_1)}{2\sqrt{\prod_{k=1}^4(\gamma_k-\lambda_1)}}=\pm1,\notag\\
+\varsigma=\frac{8\lambda_1^2Q(\lambda_1)}{\prod_{k=1}^4c_k}=\pm1,\notag\\
 \theta_j&=\frac{Q(\lambda_1)}{2(\gamma_j-\lambda_1)}
 +\frac{b_1}{4}+\frac{b_2(\gamma_j+\lambda_1)}{2}-\frac1\chi,
 \qquad \sum_{j=1}^4\theta_j=0.
 \label{eq:normalisation-constants}
 \end{align}
-The constant roots are chosen compatibly as specified in Section~\ref{subsec:transform-domain}; further barred-coordinate data are in Supplement~1, Section~\ref*{S-app:bar-coords-params}.
+Since $\prod_kc_k^2=64\lambda_1^4q_1^2$, $\varsigma^2=1$ for any choice of the $c_j$; further barred-coordinate data are in Supplement~1, Section~\ref*{S-app:bar-coords-params}.
 It yields the full barred mode equations
 \begin{align}
 \frac{\mathrm{d}}{\mathrm{d}z} \bar{u}_j &= -\left(\frac{1}{\chi} - \frac{\chi}{4}\bar{u}_j \bar{v}_j \right) \bar{u}_j - \frac{\varsigma \chi}{4} \prod\limits_{k=1, k \ne j}^{4} \bar{v}_k, \notag \\
@@ -312,28 +322,21 @@ J_j'&=-h^2\rho' \notag\\
 \qquad C=\prod_{k=1}^{N}s_k.
 \label{eq:N-mode-normalised-exchange}
 \end{align}
-Thus, for a nonconstant normalisation along an exchanging trajectory, the residual factor is constant if and only if $N=4$.
+Thus, for nonconstant $h$ in \eqref{eq:N-mode-local-normalisation} along an exchanging trajectory, the residual factor is constant if and only if $N=4$.
 In that case the exchange equation retains its form in the same variable $z$, even though the normalisation depends on $z$; it behaves as though only a constant scaling had been applied.
 For other $N$, removing the residual factor would require a nonconstant reparameterisation of $z$.
-This calculation concerns the power equation; preservation of the full four-mode equation structure is established by \eqref{eq:uv-bar-system}.
-At the scalar level, a M\"obius substitution $\rho=(m_{11}R+m_{12})/(m_{21}R+m_{22})$, with $\det\mathsf M\ne0$ for $\mathsf M=(m_{ij})_{i,j=1}^2$, sends $\rho'^2=\mathcal F(\rho)$ to
-\begin{equation}
-R'^2=\frac{(m_{21}R+m_{22})^4}{(\det\mathsf M)^2}\mathcal F\!\left(\frac{m_{11}R+m_{12}}{m_{21}R+m_{22}}\right).
-\end{equation}
-Thus the family of scalar polynomials of degree at most four is classically covariant; a cubic can also become a quartic.
-The mode-level result is stronger than this scalar observation: the propagation-dependent square-root normalisation retains the complete four-mode equations and a Hamiltonian formulation, and acts on power exchange like constant scaling.
-The cancellation in \eqref{eq:N-mode-normalised-exchange} distinguishes four unweighted interaction factors at the mode level.
-For weighted interaction products $\prod_j u_j^{\beta_j}$ and $\prod_j v_j^{\beta_j}$, the analogous factor is $h^{\,2-\frac12\sum_j\beta_j}$, so the distinguished condition is total interaction degree four, including degenerate four-wave mixing with weights $(1,1,2)$.
+This calculation concerns the power equation, and at that level the result is classical: on $\rho$, the normalisation $h=\lambda_1d_5/(\lambda_1-\rho)$ is a M\"obius substitution, and M\"obius substitutions map $\rho'^2=\mathcal F(\rho)$ to an equation of the same type, which is how the power equation becomes cubic in \eqref{eq:dwp-h-bar}.
+What is noteworthy is that the same propagation-dependent normalisation preserves the form of the complete four-mode equations of motion \eqref{eq:uv-bar-system}, with constant coefficients and a Hamiltonian, so it acts on the mode dynamics as an invariance of form.
+For weighted interaction products $\prod_j u_j^{\beta_j}$ and $\prod_j v_j^{\beta_j}$, the residual factor in \eqref{eq:N-mode-normalised-exchange} is $h^{\,2-\frac12\sum_j\beta_j}$, so the condition is total interaction degree four, which includes degenerate four-wave mixing with weights $(1,1,2)$.
 
 \subsection{Parameter-free equations and solutions}\label{subsec:tilde-coords}
 
 The final transformation is a simple rescaling that eliminates all remaining parameters from the system.
-We scale the modes and the propagation variable as follows (note the bar to tilde notation change):
-\begin{align}
-\bar{u}_j(z) &= \frac{\varsigma \sqrt[4]{\varsigma}}{\chi}\tilde{u}_j(\xi), \notag \\
-\bar{v}_j(z) &= \frac{\varsigma }{\sqrt[4]{\varsigma}\,\chi}\tilde{v}_j(\xi), \notag \\
-z &= \chi\xi
-\end{align}
+We scale the propagation variable as $z=\chi\xi$ and the modes as follows, with $\sqrt[4]{\varsigma}$ a fixed fourth root of $\varsigma$ (note the bar to tilde notation change):
+\begin{equation}
+\bar{u}_j(z) = \frac{\varsigma \sqrt[4]{\varsigma}}{\chi}\tilde{u}_j(\xi),\qquad
+\bar{v}_j(z) = \frac{\varsigma }{\sqrt[4]{\varsigma}\,\chi}\tilde{v}_j(\xi)
+\end{equation}
 where the specific form of the mode scaling is chosen to yield parameterless coefficients in the transformed equations (whilst retaining a coefficient of 4 in the cubic term of the corresponding differential equations as per the Weierstrass form).
 This substitution transforms \eqref{eq:uv-bar-system} to:
 \begin{align}
@@ -374,16 +377,12 @@ On the conserved power line, \eqref{eq:hat-to-bar} is equivalently
 h(z)=\frac{\lambda_1d_5}{\lambda_1-\rho(z)},\qquad
 \bar u_j=\frac{\sqrt h\,e^{\theta_jz}}{c_j}\hat u_j,\qquad
 \bar v_j=\frac{\sqrt h\,e^{-\theta_jz}}{c_j}\hat v_j,
-\quad c_j^2=4\lambda_1(\gamma_j-\lambda_1).
 \label{eq:local-inverse-normalisation}
 \end{equation}
-Choose the constant roots consistently: set $S=\prod_jc_j/(16\lambda_1^2)$ and $\varsigma=q_1/(2S)=\pm1$.
-This fixes the square root in the definition of $\varsigma$ in Supplement~1, Section~\ref*{S-app:bar-coords-params}.
-Use the continuous branch of $\sqrt h$ fixed in Section~\ref{subsec:bar-coords}.
-The inverse normalisation is \eqref{eq:hat-to-bar}; the first gauge is inverted using its stated integrals of the unchanged modal products, and the final rescaling is invertible since $\chi\ne0$.
-The fourth root of $\varsigma$ in that rescaling is also fixed consistently.
+with the same $c_j$, $\sqrt h$ and $\sqrt[4]{\varsigma}$ as in Sections~\ref{subsec:bar-coords} and \ref{subsec:tilde-coords}.
+The first gauge is inverted using its stated integrals of the unchanged modal products, and the final rescaling is invertible since $\chi\ne0$.
 The choice $\lambda_1\ne0$ defines this normalisation chart.
-For a bounded physical oscillation, an admissible root outside the orbit gives a chart along the full path; overlapping root choices provide local reconstructions along other regular segments.
+A physical path reaches only two of the roots $\lambda_l$ of $\mathcal F$, at its turning points, so taking $\lambda_1$ to be another admissible root keeps $h$ finite and nonzero along it; otherwise overlapping choices of $\lambda_1$ give local reconstructions.
 Zeros of $h$ at $z_0\pm z_1$ account for the common square-root part of the original branch behaviour; the preceding gauge removes the mode-dependent part.
 
 The transported physical conjugation constraint and composite reconstruction multipliers are given in Supplement~1, Section~\ref*{S-subsec:transform-domain}.
@@ -495,22 +494,21 @@ For the matched power differences and Hamiltonian value in \eqref{cc:eq:projecti
 where $\mu_3=z_0+z_1$, and $\bar\alpha_j$ are fixed by the lifted initial data.
 All six envelopes share the pole at $z=z_0$ modulo the lattice.
 This common pole cancels in ratios, while the zeros of $\bar v_3$ at $z=z_0+z_1$ and $\bar u_3$ at $z=z_0-z_1$ supply the two coupler pole locations in \eqref{cc:eq:uhat-vhat-gauge-sols}.
-This motivates the ratio projection
+This motivates the ratio projection, for $j=1,2$,
 
-\begin{align}
-  \hat{u}_1{\left(z\right)} &= \frac{\sqrt{2} \sqrt{{\gamma}_{1} - {\lambda}_{1}} \bar{u}_1{\left(z\right)} e^{z \theta}}{\bar{v}_3{\left(z\right)}}, \notag \\
-  \hat{u}_2{\left(z\right)} &= \frac{\sqrt{2} \sqrt{{\gamma}_{2} - {\lambda}_{1}} \bar{u}_2{\left(z\right)} e^{-z \theta}}{\bar{v}_3{\left(z\right)}}, \notag \\
-  \hat{v}_1{\left(z\right)} &= \frac{\sqrt{2} \sqrt{{\gamma}_{1} - {\lambda}_{1}} \bar{v}_1{\left(z\right)} e^{-z \theta}}{\bar{u}_3{\left(z\right)}}, \notag \\
-  \hat{v}_2{\left(z\right)} &= \frac{\sqrt{2} \sqrt{{\gamma}_{2} - {\lambda}_{1}} \bar{v}_2{\left(z\right)} e^{z \theta}}{\bar{u}_3{\left(z\right)}}, \label{cc:eq:projection-hat-as-bars}
-\end{align}
-where
+\begin{equation}
+\hat u_j(z)=\frac{p_j\bar u_je^{-(-1)^jz\theta}}{\bar v_3},\qquad
+\hat v_j(z)=\frac{p_j\bar v_je^{(-1)^jz\theta}}{\bar u_3},\qquad
+p_j=\sqrt2\sqrt{\gamma_j-\lambda_1},
+\label{cc:eq:projection-hat-as-bars}
+\end{equation}
 \begin{equation}
 \theta=-b_2\gamma_1+\frac{2\gamma_1}{Q(\lambda_1)},\qquad
 \chi=\frac{8Q(\lambda_1)}{d_5},\qquad
-\varsigma=\frac{2\sqrt{\gamma_2-\lambda_1}\sqrt{\gamma_1-\lambda_1}}{Q(\lambda_1)}.
+\varsigma=\frac{p_1p_2}{Q(\lambda_1)},
 \label{cc:eq:projection-constants}
 \end{equation}
-$d_5=\mathcal F'(\lambda_1)$ now uses the coupler quartic, and $Q(\lambda_1)^2=4(\gamma_1-\lambda_1)(\gamma_2-\lambda_1)$ fixes $\varsigma^2=1$ with compatible roots.
+where $d_5=\mathcal F'(\lambda_1)$ now uses the coupler quartic, and $Q(\lambda_1)^2=4(\gamma_1-\lambda_1)(\gamma_2-\lambda_1)$ gives $\varsigma^2=1$ for any choice of the $p_j$.
 The barred invariant set is selected by
 \begin{equation}
 2\bar u_j\bar v_j-\bar u_3\bar v_3
@@ -524,6 +522,7 @@ together with the Hamiltonian value
 \label{cc:eq:projection-energy}
 \end{equation}
 Assume $d_5\ne0$, $Q(\lambda_1)\ne0$, $\gamma_j\ne\lambda_1$ and $\bar u_3\bar v_3\ne0$.
+Every coupler trajectory satisfying these conditions lifts (Supplement~1, Section~\ref*{S-supp:subsec:projection-numeric}), onto a single level set of the degenerate-FWM invariants.
 For example, differentiating the first ratio gives
 \begin{align}
 \frac{\hat u_1'}{\hat u_1}
@@ -577,16 +576,11 @@ This example tests the generic unequal-self-phase case in a conservative physica
 \label{cc:fig:asymmetric-physical}
 \end{figure}
 
-\subsection{Numerical projection check}
-We also integrate the three-mode degenerate-FWM equations generated by \eqref{cc:eq:Hbar-deg-fem} and, independently, the gauged coupler \eqref{cc:eq:uv-hat-system}, using initial data matched to the asymmetric example in Section~\ref{cc:subsec:asymmetric-physical}.
-Applying the ratio map \eqref{cc:eq:projection-hat-as-bars} to the integrated FWM trajectory gives a maximum absolute discrepancy of $1.6\times10^{-12}$ across all four complex coupler components at 501 points over $0\le z\le8$.
-With looser integration tolerances the discrepancy is $6.2\times10^{-11}$.
-This checks the projection between independently evolved solutions, without evaluating the elliptic formulas; Supplement~1, Section~\ref*{S-supp:subsec:projection-numeric}, gives the matching data and tolerances.
-
-\subsection{Additional checks}
-The general complex FWM example and its figure are retained in Supplement~1, Section~\ref*{S-supp:sec:numerics}; its scale-normalised field discrepancy is approximately $2\times10^{-13}$.
-The audits verify the full FWM transformation chain, the nonzero-$\Lambda_{1,j}$ cubic reconstruction for both coupling signs, all eight normal-form envelopes and all six lifted envelopes.
-They also check the full ratio projection, its matched invariants and Hamiltonian, and the gauged Wronskians and Lam\'e potentials.
+\subsection{Projection and further checks}
+To check the projection without the elliptic formulas, we integrate the degenerate-FWM equations of \eqref{cc:eq:Hbar-deg-fem} and, independently, the gauged coupler \eqref{cc:eq:uv-hat-system}, with initial data matched to Section~\ref{cc:subsec:asymmetric-physical}.
+The ratio map \eqref{cc:eq:projection-hat-as-bars} applied to the FWM trajectory reproduces all four coupler components to $1.6\times10^{-12}$ at 501 points over $0\le z\le8$ (Supplement~1, Section~\ref*{S-supp:subsec:projection-numeric}).
+The general complex FWM example is in Supplement~1, Section~\ref*{S-supp:sec:numerics}, with scale-normalised discrepancy about $2\times10^{-13}$.
+Further checks in Ref.~\cite{heskethFWMAndCouplerPaper} cover the FWM transformation chain, the nonzero-$\Lambda_{1,j}$ cubic reconstruction, all normal-form and lifted envelopes, the ratio projection with its matched invariants, and the Wronskians and Lam\'e potentials; Supplement~1, Section~\ref*{S-supp:subsec:sweep}, reports a randomised sweep of 159 cases, including nearly degenerate curves.
 
 \FloatBarrier
 \section{Conclusion}
@@ -604,8 +598,8 @@ The Baker--Akhiezer representation thus supplies a common function-theoretic fou
 \begin{backmatter}
 \bmsection{Acknowledgments} The author thanks Maria Dimou for a careful read of the manuscript.
 \bmsection{Disclosures} The author declares no conflicts of interest.
-\bmsection{Data availability} The symbolic derivations and numerical validation code supporting this work are available in Ref.~\cite{heskethFWMAndCouplerPaper}, including the original Jupyter notebooks with \emph{SymPy} derivations \cite{meurerSymPySymbolicComputing2017} and audit scripts. Additional formulas and numerical inputs are provided in Supplement~1.
-\bmsection{AI declaration} GPT-6.1 Sol from OpenAI was used to assist with editing existing manuscript writing, and running numeric tests during development debugging.
+\bmsection{Data availability} The symbolic derivations and numerical validation code supporting this work are available in Ref.~\cite{heskethFWMAndCouplerPaper}: the author's original Jupyter notebooks with \emph{SymPy} derivations \cite{meurerSymPySymbolicComputing2017} in \nolinkurl{code/notebooks/}, and additional AI-generated numerical checks, including the randomised parameter sweep, in \nolinkurl{code/ai_numerical_checks/}. Additional formulas and numerical inputs are provided in Supplement~1.
+\bmsection{AI declaration} GPT-6.1 Sol (OpenAI) and Claude Opus 5.5 (Anthropic) were used to assist with editing existing manuscript writing and to generate additional numerical checks of the author's results, in \nolinkurl{code/ai_numerical_checks/} of Ref.~\cite{heskethFWMAndCouplerPaper}; these include the asymmetric-coupler example of Fig.~\ref{cc:fig:asymmetric-physical}, generated from the author's plotting code. All derivations, symbolic assertion checks and the remaining plotting code were written by the author in the notebooks in \nolinkurl{code/notebooks/}.
 \bmsection{Supplemental document} See Supplement~1 for supporting content.
 \end{backmatter}
 

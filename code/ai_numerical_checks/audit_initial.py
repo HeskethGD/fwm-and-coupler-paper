@@ -1,13 +1,16 @@
 """Reproducible first-pass checks of the FWM manuscript.
 
-Run from the repository root: code/.venv/bin/python code/audit_initial.py
+Run from the repository root: .venv/bin/python code/ai_numerical_checks/audit_initial.py
 Some checks deliberately reproduce errors in the original manuscript; they
 assert the counterexample, rather than treating an incorrect identity as true.
 """
 
+import sys
+from pathlib import Path
 import sympy as s
 from mpmath import mp
 
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'notebooks'))
 from weierstrass_modified import Weierstrass
 
 

@@ -49,7 +49,10 @@ E=-b2*D/8-2/chi+64*(D+16*lam)*lam/(chi**3*D**2)
 assert onroot(Hb.subs(Uh,Q(rho)-Vh)-E)==0
 print('PASS: full degenerate-FWM projection, weighted powers and Hamiltonian value')
 
+import sys
+from pathlib import Path
 from mpmath import mp
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'notebooks'))
 from weierstrass_modified import Weierstrass
 mp.dps=55;we=Weierstrass()
 def make_solution(u0,v0,aa,AA):

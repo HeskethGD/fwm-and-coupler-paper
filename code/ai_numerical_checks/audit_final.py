@@ -1,6 +1,6 @@
 """Final algebraic checks for the FWM manuscript.
 
-Run: code/.venv/bin/python code/audit_final.py
+Run: .venv/bin/python code/ai_numerical_checks/audit_final.py
 Uses exact symbolic arithmetic; the numerical notebook checks are documented
 separately in audits/final-review-audit.md.
 """
@@ -123,7 +123,10 @@ print('PASS: tilde g2 and g3 from scalar reduction')
 
 # Independent normal-form mode reconstruction: 60-digit evaluation of the printed
 # sigma formula and its derivatives, including complex initial data.
+import sys
+from pathlib import Path
 from mpmath import mp
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'notebooks'))
 from weierstrass_modified import Weierstrass
 mp.dps=60
 we=Weierstrass()

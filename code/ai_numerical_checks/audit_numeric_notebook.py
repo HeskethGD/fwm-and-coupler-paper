@@ -1,6 +1,6 @@
 """Run existing numerical notebook examples without plotting or changing outputs.
 
-Run: MPLCONFIGDIR=/tmp/fwm-matplotlib .venv/bin/python code/audit_numeric_notebook.py
+Run: MPLCONFIGDIR=/tmp/fwm-matplotlib .venv/bin/python code/ai_numerical_checks/audit_numeric_notebook.py
 Executes the existing 500/1000/1000-point grids and DOP853 integrations.
 Add --figures to regenerate the two manuscript plot PDFs in josa-b-latex/plots.
 """
@@ -10,19 +10,19 @@ import sys
 from pathlib import Path
 import numpy as np
 
-code_dir=Path(__file__).resolve().parent
-os.chdir(code_dir)
+notebook_dir=Path(__file__).resolve().parents[1]/'notebooks'
+os.chdir(notebook_dir)
 os.environ.setdefault('MPLBACKEND','Agg')
-sys.path.insert(0,str(code_dir))
-nb=json.loads((code_dir/'Numeric plots for four-wave mixing.ipynb').read_text())
+sys.path.insert(0,str(notebook_dir))
+nb=json.loads((notebook_dir/'Numeric plots for four-wave mixing.ipynb').read_text())
 ns={'__name__':'__audit__'}
 
 def execute_plot_cell(index):
     # Redirect historical exports in memory; preserve the notebook byte-for-byte.
     source=''.join(nb['cells'][index]['source'])
     assert '../latex/plots/' in source, f'Unexpected export path in cell {index}'
-    source=source.replace('../latex/plots/', '../josa-b-latex/plots/')
-    (code_dir.parent/'josa-b-latex'/'plots').mkdir(parents=True,exist_ok=True)
+    source=source.replace('../latex/plots/', '../../josa-b-latex/plots/')
+    (notebook_dir.parents[1]/'josa-b-latex'/'plots').mkdir(parents=True,exist_ok=True)
     exec(compile(source,f'plot-cell-{index}','exec'),ns)
 
 selected=[1,2,*range(4,23),24,*range(26,35),*range(40,44),*range(46,55),*range(61,71)]
