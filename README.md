@@ -10,7 +10,7 @@ Working repository for a combined paper on elliptic complex-envelope solutions, 
 
 The manuscript entry point is `josa-b-latex/fwm-and-coupler.tex`, accompanied by `josa-b-latex/supplement.tex`. The paper develops the FWM complex envelopes and their Baker–Akhiezer factors, then applies that analytic structure to the FWM normal form and the coherent-coupler projection. The supplement contains the FS determinant representations, Kronecker/theta formulas, detailed spectral calculations, parameter definitions and additional numerical material. Build both PDFs together so their cross-references resolve.
 
-All 11 original Jupyter notebooks, including the exploratory FWM notes notebook, have been copied byte-for-byte into `code/notebooks/`. See `code/README.md` for provenance, historical paths and validation commands.
+All 11 of the author's Jupyter notebooks, including the exploratory FWM notes notebook, are in `code/notebooks/`, and all figures are made from them. See `code/README.md` for provenance, historical paths and validation commands.
 
 The repository reference for the combined work is [HeskethGD/fwm-and-coupler-paper](https://github.com/HeskethGD/fwm-and-coupler-paper).
 

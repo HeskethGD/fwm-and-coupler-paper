@@ -1,5 +1,5 @@
 {
-  "description": "Original copy hashes. Notebooks and shared helpers are preserved byte-for-byte, except for a licence header added to weierstrass_modified.py; documented script edits may differ. Destinations reflect the notebooks/ and ai_numerical_checks/ layout.",
+  "description": "Copy-time hashes of the original files. Destinations reflect the notebooks/ and ai_numerical_checks/ layout.",
   "files": [
     {
       "source": "fwm-paper/code/The canonical coordinates of FWM.ipynb",

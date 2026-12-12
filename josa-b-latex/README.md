@@ -34,7 +34,7 @@ The current build has **16 main-paper pages** (including references) and **33 su
 - `plots/case2_plot_1.pdf`: the physical FWM example in the main paper.
 - `plots/coupler/asymmetric_physical.pdf`: the asymmetric physical-coupler example.
 
-Additional original figure assets are retained under `plots/coupler/`. See `../code/README.md` for the generation commands. The calculation runners export directly to this directory; all 11 historical notebooks remain unchanged.
+Additional original figure assets are retained under `plots/coupler/`. See `../code/README.md` for the generation commands.
 
 Generated manuscript PDFs and auxiliary files are Git-ignored. Template files, manuscript source, bibliography databases and figures are included so this directory builds independently of the archived original papers.
 
