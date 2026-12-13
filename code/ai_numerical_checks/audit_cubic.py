@@ -1,13 +1,16 @@
 """Generic four-mode cubic tests with nonzero Lambda_1, for both b2 signs.
-Run from the repository root: code/.venv/bin/python code/audit_cubic.py
+Run from the repository root: .venv/bin/python code/ai_numerical_checks/audit_cubic.py
 Checks the corrected paper formulas and the actual notebook evaluator.
 """
 from itertools import combinations
 import json
+import sys
 from pathlib import Path
 import numpy as np
 from mpmath import mp
 from scipy.integrate import solve_ivp
+notebook_dir=Path(__file__).resolve().parents[1]/'notebooks'
+sys.path.insert(0,str(notebook_dir))
 from weierstrass_modified import Weierstrass
 
 mp.dps=60
@@ -20,7 +23,7 @@ def lattice_invariants(a,b):
     return (mp.mpf(4)/3*scale**4*(t2**8-(t2*t3)**4+t3**8),
             mp.mpf(8)/27*scale**6*(t2**12-mp.mpf(3)/2*(t2**8*t3**4+t2**4*t3**8)+t3**12))
 
-nb=json.loads((Path(__file__).parent/'Numeric plots for four-wave mixing.ipynb').read_text())
+nb=json.loads((notebook_dir/'Numeric plots for four-wave mixing.ipynb').read_text())
 namespace={'we':we,'mpexp':mp.exp}
 exec(''.join(nb['cells'][20]['source']),namespace)
 notebook_evaluator=namespace['kron_weierstrass_sigma_cubic']

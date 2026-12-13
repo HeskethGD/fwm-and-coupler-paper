@@ -1,7 +1,7 @@
 """Compare independently integrated degenerate-FWM and gauged-coupler fields.
 
 Run from the repository root:
-    .venv/bin/python code/projection_numeric_check.py
+    .venv/bin/python code/ai_numerical_checks/projection_numeric_check.py
 
 No elliptic envelope is evaluated and no historical notebook/helper is changed.
 The initial target state is the asymmetric physical example in the manuscript;
@@ -19,15 +19,22 @@ import scipy
 from scipy.integrate import solve_ivp
 
 
-def initial_data():
+def initial_data(fields=(('.9', '.2'), ('.3', '-.1')), beta=('.3', '-.2'),
+                 nonlinear=(('1.2', '.25'), ('.25', '.7'))):
+    """Matching data for the physical coupler dA_j/dz=i(beta_j+sum_k G_jk|A_k|^2)A_j+iA_{3-j}.
+
+    Fields are (real, imaginary) pairs; the defaults are the manuscript's asymmetric example.
+    """
     with mp.workdps(70):
-        fields = [mp.mpc('.9', '.2'), mp.mpc('.3', '-.1')]
+        fields = [mp.mpc(*value) for value in fields]
+        beta = [mp.mpf(value) for value in beta]
+        nonlinear = [[mp.mpf(value) for value in row] for row in nonlinear]
         phase = mp.exp(-mp.j * mp.pi / 4)
         u = [fields[0] * phase, mp.conj(fields[1]) * phase]
         v = [-mp.conj(fields[0]) / phase, fields[1] / phase]
-        a = [-mp.j * mp.mpf('.3'), -mp.j * mp.mpf('.2')]
-        matrix = [[mp.j * mp.mpf('1.2'), -mp.j * mp.mpf('.25')],
-                  [-mp.j * mp.mpf('.25'), mp.j * mp.mpf('.7')]]
+        a = [-mp.j * beta[0], mp.j * beta[1]]
+        matrix = [[mp.j * nonlinear[0][0], -mp.j * nonlinear[0][1]],
+                  [-mp.j * nonlinear[1][0], mp.j * nonlinear[1][1]]]
         products = [u[j] * v[j] for j in range(2)]
         rho0 = -sum(products) / 2
         gamma = [value + rho0 for value in products]
@@ -107,12 +114,12 @@ def project(z, state, data):
                       data['factors'][:, None] * v[:2] / phases / u[2]))
 
 
-def compare(data, rtol, atol):
-    z = np.linspace(0, 8, 501)
-    source = solve_ivp(source_rhs, (0, 8), data['source'],
+def compare(data, rtol, atol, z_end=8):
+    z = np.linspace(0, z_end, 501)
+    source = solve_ivp(source_rhs, (0, z_end), data['source'],
                        args=(data['chi'], data['sign']), method='DOP853',
                        t_eval=z, rtol=rtol, atol=atol)
-    target = solve_ivp(target_rhs, (0, 8), data['target'],
+    target = solve_ivp(target_rhs, (0, z_end), data['target'],
                        args=(data['b1'], data['b2']), method='DOP853',
                        t_eval=z, rtol=rtol, atol=atol)
     assert source.success, source.message
@@ -127,7 +134,7 @@ def compare(data, rtol, atol):
               + data['chi'] * (powers[0]**2 + powers[1]**2) / 4
               + data['chi'] * powers[2]**2 / 8 - np.sum(powers, axis=0) / data['chi'])
     differences = 2 * powers[:2] - powers[2]
-    return dict(rtol=rtol, atol=atol, samples=len(z), interval=[0, 8],
+    return dict(rtol=rtol, atol=atol, samples=len(z), interval=[0, z_end],
                 max_absolute_field_difference=error,
                 scale_normalised_field_difference=error / float(np.max(np.abs(target.y))),
                 max_absolute_energy_drift=float(np.max(np.abs(energy - data['energy']))),

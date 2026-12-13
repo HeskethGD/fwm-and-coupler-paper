@@ -18,7 +18,7 @@
 \begin{document}
 \title{Supplement 1: Elliptic complex-envelope solutions and normal forms for four-wave mixing and coherent couplers}
 \author{Graham Hesketh \\
-\small Independent researcher, United Kingdom}
+\small Opsmorph Limited, London, UK}
 \date{\today}
 \maketitle
 This supplement retains the detailed derivations, chart data, reconstruction formulas and numerical inputs supporting the main paper.
@@ -30,6 +30,7 @@ The central method and results are presented in the main paper; this supplement 
 In this section we recall the four-wave mixing system from nonlinear fibre optics that forms the focus of our study.
 The coupled system of ordinary differential equations in \eqref{eq:fwm-system} is taken from \cite{agrawalNonlinearFiberOptics2019} which references \cite{stolenParametricAmplificationFrequency1982} as the origin of the theory.
 The system describes four-wave mixing in the quasi-continuous-wave limit, i.e., when temporal envelope variations are negligible compared to the spatial evolution along the propagation direction, allowing time derivatives to be neglected.
+Loss, Raman scattering, polarisation coupling and temporal walk-off are neglected, and the four waves are co-polarised in one spatial mode family.
 Physically, the equations describe the evolution of four copropagating optical waves that exchange energy through the Kerr nonlinearity.
 Each wave experiences self-phase modulation (SPM), where its own intensity induces a phase shift on itself, cross-phase modulation (XPM), where the intensities of other waves induce additional phase shifts, and parametric coupling through the four-wave mixing terms, which enable direct energy transfer between the waves when phase-matching conditions are satisfied:
 \begin{align}
@@ -165,7 +166,7 @@ Thus the complexified four-degree-of-freedom Hamiltonian system is holomorphical
 In this section we give analytic solutions for the modal powers.
 The standing generic assumptions are $d_4\ne0$ and $g_2^3-27g_3^2\ne0$, with nonzero initial envelopes and nonsingular denominators in the displayed reconstruction chart.
 Roots and elliptic arguments are selected consistently with the initial data; logarithms and fractional powers are continued on a chosen local branch.
-Section~\ref*{M-sec:cubic-case} treats $d_4=0$, $d_3\ne0$ separately; singular curves and boundary charts require limits or separate treatment.
+Section~\ref*{M-sec:cubic-case} treats $d_4=0$, $d_3\ne0$ separately; singular curves are treated in Section~\ref{supp:subsec:singular}, and boundary charts require limits or separate treatment.
 The fundamental Weierstrass elliptic function theory used in this and subsequent sections can be found in \cite{whittakerCourseModernAnalysis2021}.
 In order to obtain elliptic function solutions in wave mixing dynamics, the key observation is that the derivative of the modal power in \externaleqref{M-eq:duv_j} is proportional to the difference of the two wave mixing product terms, and that the Hamiltonian in \externaleqref{M-eq:ham-uv} contains their sum.
 We then note the simple but important identity:
@@ -255,6 +256,40 @@ Equations \eqref{eq:dlog-u-v-zeta} can be integrated by noting that the Weierstr
 \label{eq:zeta-dlog_sigma}
 \zeta\left(z, g_2, g_3\right)=\frac{\mathrm{d}}{\mathrm{d}z} \log{\left(\sigma\left(z, g_2, g_3\right)\right)}.
 \end{equation}
+
+\subsection{Singular curves}\label{supp:subsec:singular}
+If two roots of the quartic \eqref{eq:drho-sqrd-4} coincide at $\rho_d$, then $g_2^3=27g_3^2$, and the chart \eqref{eq:rho-wp-1} sends $\rho_d$ to the double root $e$ of $4w^3-g_2w-g_3$, so that $g_2=12e^2$ and $g_3=-8e^3$.
+With $k^2=3e$, the Weierstrass functions become
+\begin{equation}
+\wp(x)=e+\frac{k^2}{\sinh^2 kx},\qquad
+\zeta(x)=-ex+k\coth kx,\qquad
+\sigma(x)=e^{-ex^2/2}\,\frac{\sinh kx}{k},
+\label{eq:singular-wp}
+\end{equation}
+which are the limits as the nome tends to zero, with $k=i\pi/(2\omega_1)$ \cite[Section~23.12]{dlmf}.
+A triple root gives $g_2=g_3=0$, with $\wp(x)=1/x^2$, $\zeta(x)=1/x$ and $\sigma(x)=x$.
+These functions satisfy the differential equation of $\wp$, $\zeta'=-\wp$, \eqref{eq:zeta-dlog_sigma}, the $\zeta$ identity above and the product formula $\wp(x)-\wp(y)=-\sigma(x+y)\sigma(x-y)/[\sigma(x)^2\sigma(y)^2]$, which are the properties used to derive and normalise \externaleqref{M-eq:u-v-quartic}.
+The envelope formulas therefore hold on singular curves with the elementary functions \eqref{eq:singular-wp}, provided their constants remain finite.
+Since $\wp(x)=e$ has no finite solution, an inversion diverges only when its point of the quartic is $\rho_d$.
+For $z_0$ this means $\rho_0=\rho_d$, which is an equilibrium.
+For $\mu_j$ it means $\gamma_j=\rho_d$, which by \eqref{eq:drho-sqrd-1} requires $Q(\gamma_j)=0$ and $\gamma_k=\gamma_j$ for some $k\ne j$.
+The point $\rho=\infty$ defining $z_1$ never maps to $e$, and $\lambda_1$ must remain a simple root.
+On the physical slice, $k$ is real when the two intervals of physical values of $\rho$ adjacent to $\rho_d$ meet there: $\rho\to\rho_d$ as $z\to\pm\infty$, so the trajectory is a separatrix and the envelopes are hyperbolic.
+When instead an interval not containing $\rho_0$ shrinks to the fixed point $\rho_d$, $k$ is imaginary and the trajectory remains periodic, with trigonometric envelopes.
+
+The normal form of Section~\ref*{M-sec:coord-transforms} extends in the same way.
+Its normalisation requires only a simple root $\lambda_1$, and the rescaled invariants $\chi^4g_2$ and $\chi^6g_3$ remain singular.
+The Baker--Akhiezer function \externaleqref{M-eq:ba-kronecker} becomes
+\begin{equation}
+\Psi(x,a)=\frac{k\sinh k(x+a)}{\sinh kx\,\sinh ka}\,e^{-kx\coth ka},
+\end{equation}
+or $\Psi(x,a)=(x+a)e^{-x/a}/(xa)$ for a triple root.
+It still satisfies the Lam\'e equation \externaleqref{M-eq:general-ba-lame}, and the Wronskian \eqref{eq:ba-wronskian} is unchanged.
+The Abel sum condition \eqref{eq:ba-abel-condition} holds modulo the remaining period $i\pi/k$, and exactly for a triple root.
+On a separatrix the path reaches only one simple root, so the other gives a chart on which $h$ is finite and nonzero for all real $z$.
+On a periodic singular trajectory both simple roots are turning points, so overlapping local charts are needed.
+
+The check \nolinkurl{code/ai_numerical_checks/check_singular_curves.py} tests these statements for complex double and triple roots and for both physical cases against direct integration, including the image of each trajectory under the normal-form transformation, and shows the elliptic constants and envelopes converging to the singular ones as the curve is approached.
 
 
 
@@ -430,7 +465,9 @@ In $u_j=\hat u_j e^{-\phi_j}$, $v_j=\hat v_j e^{\phi_j}$, choose
 \sum_{j=1}^{4} \phi_j(z) &= \sum_{j=1}^{4} \phi_j^{\mathcal{L}}(z) = \sum_{j=1}^{4} \phi_j^{\mathcal{NL}}(z) =0.
 \end{align}
 
-The zero sum of phases preserves the interaction products, while their derivatives remove the mode-dependent diagonal terms. The hatted equations are \externaleqref{M-eq:uv-hat-system} of the main paper, with conserved Hamiltonian
+The zero sum of phases preserves the interaction products, while their derivatives remove the mode-dependent diagonal terms.
+Since $\hat u_k\hat v_k=\gamma_k-\rho$ and $\sum_k(a_{j,k}-\frac14\sum_la_{l,k})=\Lambda_{1,j}$, these phases are the compact form \externaleqref{M-eq:gauge-phases} of the main paper.
+The hatted equations are \externaleqref{M-eq:uv-hat-system} of the main paper, with conserved Hamiltonian
 \begin{align}
 \hat{H} &= \prod_{l=1}^{4} \hat{u}_l + \prod_{l=1}^{4} \hat{v}_l - \frac{1}{4}\sum_{l=1}^{4} \left(b_2 \hat{u}^{2}_l \hat{v}^{2}_l  - b_1 \hat{u}_l \hat{v}_l \right)
 \end{align}
@@ -486,7 +523,7 @@ Thus $\tilde u_j=F_j(z)u_j$, $\tilde v_j=G_j(z)v_j$, and the physical real slice
 \end{equation}
 This transported constraint is generally propagation dependent; physical fields are recovered by the inverse transformation.
 If $\chi$ is complex, real physical $z$ corresponds to a line $\xi=z/\chi$ in the complex $\xi$ plane.
-Exceptional roots, singular curves, and zeros of the chart denominators require another chart or a separate limiting treatment.
+Exceptional roots and zeros of the chart denominators require another chart or a separate limiting treatment; singular curves are treated in Section~\ref{supp:subsec:singular}.
 
 \section{Coherent-coupler solution data and physical map}\label{supp:sec:coupler}
 We now apply the envelope method to the coherent coupler and use its sigma representation to construct a relationship with degenerate FWM.
@@ -942,6 +979,28 @@ In elliptic notation this is the one-gap Lam\'e equation \cite[Eq.~(1.9)]{kriche
 These identities extend meromorphically across isolated zeros.
 This describes the exponentially gauged envelopes without changing the autonomous normal form \externaleqref{M-eq:uv-tilde-system}.
 
+\noindent\textbf{Quasiperiodicity and monodromy.}
+With $\eta_k=\zeta(\omega_k)$, the quasiperiodicity of $\sigma$ gives
+\begin{equation}
+\sigma(y+2\omega_k)=-e^{2\eta_k(y+\omega_k)}\sigma(y),\qquad
+\Psi(x+2\omega_k,a)=e^{2[\eta_ka-\omega_k\zeta(a)]}\,\Psi(x,a),
+\label{eq:ba-multiplier}
+\end{equation}
+so $U_j$ and $V_j$ are Floquet solutions of \eqref{eq:ba-lame}, with reciprocal multipliers $e^{\pm2[\eta_ka_j-\omega_k\zeta(a_j)]}$ fixed by the spectral points $a_j$.
+The general envelopes behave in the same way.
+On a physical trajectory the powers have a real period $P=2\omega_P$, where $\omega_P$ is a half-period, and we write $\eta_P=\zeta(\omega_P)$.
+Continuing the factors of \externaleqref{M-eq:u-v-quartic}, in the form given in Section~\ref*{M-sec:cubic-case}, over one period gives $u_j(z+P)=M_ju_j(z)$ and $v_j(z+P)=v_j(z)/M_j$, with
+\begin{equation}
+M_j=-\exp\!\left[Pr_{0,j}+2\eta_P(\nu_j+2r_{1,j}z_1)
++i\pi\left(\left(r_{1,j}-\tfrac12\right)n_+-\left(r_{1,j}+\tfrac12\right)n_-\right)\right].
+\label{eq:period-multiplier}
+\end{equation}
+Here $n_\pm=-\operatorname{sgn}\operatorname{Im}(\pm z_1-z_0)$ count the half-turns of $\log\sigma(z-z_0\pm z_1)$ along the real path, for $z_0$ and $z_1$ chosen with $0<|\operatorname{Im}(\pm z_1-z_0)|<h$, where $h$ is the smallest nonzero imaginary part of a period.
+On the physical slice $|M_j|=1$ and $\prod_jM_j=1$, so $\arg M_j$ is the nonlinear phase change of mode $j$ over each period of power exchange.
+These multipliers are the monodromy of the envelopes along the period; the remaining monodromy is the branching about $z_0\pm z_1$ described in Section~\ref*{M-sec:cubic-case}.
+The check \nolinkurl{code/ai_numerical_checks/check_quasiperiodicity.py} tests \eqref{eq:ba-multiplier} and \eqref{eq:period-multiplier}, the latter against direct integration over one period.
+Higher-genus Baker--Akhiezer functions in multiwave Hamiltonians are developed in \cite{heskethBakerAkhiezerRealizationReconstruction2026,heskethHyperellipticSigmaSolutions2026}.
+
 \subsection{Degenerate-FWM lift of the coupler}\label{supp:subsec:coupler-ba}
 We now use the three-mode barred variables and matched coupler elliptic data of Section~\ref*{M-cc:sec:coord-transforms}.
 Use the Baker--Akhiezer convention \externaleqref{M-eq:ba-kronecker} with the corresponding periods and invariants.
@@ -1036,12 +1095,12 @@ Dividing this discrepancy by the maximum absolute component of the numerical sol
 \label{fig:case1-plot1}
 \end{figure}
 
-The accompanying notebook includes an additional comparison for the $d_4=0$ cubic formulas in a two-field reduction with $\Lambda_{1,j}=0$.
+The numerical notebook in \nolinkurl{code/notebooks/} includes an additional comparison for the $d_4=0$ cubic formulas in a two-field reduction with $\Lambda_{1,j}=0$.
 A separate reproducible four-mode check uses $b_2=\pm2$ with all $\Lambda_{1,j}\ne0$, checking both the zeta exponential and the linear coefficient in \eqref{eq:u-v-cubic} against the mode equations and direct integration.
-The supplied audit scripts also verify the full gauge/normalisation/rescaling chain for both coupling signs and check all eight normal-form envelopes for three complex initial states; their equation residuals are below $10^{-58}$ at 60-digit working precision.
+The AI-generated numerical checks in \nolinkurl{code/ai_numerical_checks/} also verify the full gauge/normalisation/rescaling chain for both coupling signs and check all eight normal-form envelopes for three complex initial states; their equation residuals are below $10^{-58}$ at 60-digit working precision.
 
 \subsection{Independent numerical projection comparison}\label{supp:subsec:projection-numeric}
-The script \nolinkurl{projection_numeric_check.py} compares two independently integrated initial-value problems: the six canonical degenerate-FWM equations \eqref{cc:eq:ubar-vbar-degfwm-system} and the four gauged-coupler equations \externaleqref{M-cc:eq:uv-hat-system}.
+The script \nolinkurl{code/ai_numerical_checks/projection_numeric_check.py} compares two independently integrated initial-value problems: the six canonical degenerate-FWM equations \eqref{cc:eq:ubar-vbar-degfwm-system} and the four gauged-coupler equations \externaleqref{M-cc:eq:uv-hat-system}.
 No elliptic envelope is used in either integration or in their comparison.
 We use the physical initial fields and asymmetric coefficients of the main paper's example, set the reciprocal gauge to the identity at $z=0$, and map the fields by \eqref{cc:eq:uv-to-jensen}.
 This gives
@@ -1071,11 +1130,20 @@ The sampled minima of $|\bar u_3|$ and $|\bar v_3|$ are approximately $0.0197$ a
 The script prints the complete initial states, matching constants and diagnostics in machine-readable form.
 
 \subsection{Checks of the transformations and projection}
-The accompanying coupler audit differentiates the ratio projection and verifies all four target equations together with the matched weighted power differences and Hamiltonian value.
+The coupler check \nolinkurl{audit_coupler.py} differentiates the ratio projection and verifies all four target equations together with the matched weighted power differences and Hamiltonian value.
 It also checks the reconstructed original and lifted envelopes against their mode equations, including generic complex data and unequal-coefficient physical data.
 The normal-form and lifted Wronskians and polynomial Lam\'e potentials are checked directly from the mode equations for both coupling signs.
 These checks test the full-envelope constructions as well as the scalar power reductions.
-The original symbolic and numerical notebooks are supplied unchanged as records of the manual calculations; audit scripts provide reproducible checks without rewriting their stored outputs.
+All figures are made from the author's notebooks in \nolinkurl{code/notebooks/}; additional AI-generated checks are in \nolinkurl{code/ai_numerical_checks/}.
+
+\subsection{Randomised parameter sweep}\label{supp:subsec:sweep}
+A seeded sweep of 159 cases, \nolinkurl{code/ai_numerical_checks/parameter_sweep.py} with per-case results tabulated alongside it, compares the reconstructions with direct DOP853 integration using the scale-normalised discrepancy of Section~\ref{supp:subsec:projection-numeric}.
+The FWM envelopes are evaluated at 40 digits directly from the formulas of the main text (\nolinkurl{fwm_high_precision.py}) and the coupler envelopes at 45 digits.
+For 24 physical FWM configurations (input powers $0.01$--$10$~W, $|\beta^{(2)}|\le60$~ps$^2$/km of either sign, $25$--$200$~GHz spacing, $5$--$80$~$\mu$m$^2$ effective area), 12 complexified FWM configurations, 40 asymmetric physical couplers and the corresponding 40 independent projection comparisons, the median discrepancies are $4.0\times10^{-14}$, $2.7\times10^{-13}$, $7.5\times10^{-13}$ and $1.3\times10^{-12}$, and the maxima $1.6\times10^{-11}$, $2.9\times10^{-11}$, $1.1\times10^{-11}$ and $1.4\times10^{-11}$, respectively; every FWM envelope satisfies the mode equations with relative residual below $10^{-35}$.
+Realistic fibre parameters frequently give curves close to the singular limit, measured by the normalised discriminant $\Delta_{\mathrm n}=|g_2^3-27g_3^2|/(|g_2|^3+27|g_3|^2)$: ten physical cases have $\Delta_{\mathrm n}$ between $4\times10^{-8}$ and $10^{-4}$, with discrepancies below $5\times10^{-14}$.
+For these cases the double-precision evaluator of the numerical notebook loses accuracy, with discrepancies up to $7\times10^{-6}$, because its inverted elliptic data are rounded to machine precision and the rounding is amplified on nearly singular curves; extended precision removes this loss.
+Scaling the input fields of the asymmetric coupler example by $0.05$--$3$ similarly reaches $\Delta_{\mathrm n}=4\times10^{-6}$ with discrepancies below $3\times10^{-11}$.
+Approaching the separatrix of the symmetric coupler to a relative power offset of $10^{-6}$ increases the discrepancy from $10^{-11}$ to $6\times10^{-8}$; there the elliptic solution satisfies the mode equations with residual of order $10^{-20}$, and the limiting error is that of the direct integration.
 
 \FloatBarrier
 
@@ -1122,12 +1190,12 @@ These relations enable determination of the constants from specified initial val
 \label{app:bar-coords-params}
 
 This appendix provides the bar-coordinate parameters.
-The square root $S=\sqrt{\prod_j(\gamma_j-\lambda_1)}$ is chosen as $S=\prod_j c_j/(16\lambda_1^2)$ with the same constant mode roots $c_j^2=4\lambda_1(\gamma_j-\lambda_1)$ used in Section~\ref*{M-subsec:transform-domain}; hence $\varsigma=Q(\lambda_1)/(2S)$.
+The constants $c_j$, with $c_j^2=4\lambda_1(\gamma_j-\lambda_1)$, are those fixed in Section~\ref*{M-subsec:bar-coords}.
 
 \begin{align}
 {d}_{5} &= {d}_{1} + 2 {d}_{2} {\lambda}_{1} + 3 {d}_{3} {\lambda}_{1}^{2} + 4 {d}_{4} {\lambda}_{1}^{3}, \notag  \\
-\varsigma & = \frac{1}{2} \left(b_0 + b_1 {\lambda}_{1} + b_2{\lambda}_{1}^2\right) \left(\sqrt{\prod\limits_{j=1}^4 \left(\gamma_j - \lambda_1\right)}\right)^{-1}  = \pm 1, \\
-\chi &= \frac{8\left(b_0 + b_1 {\lambda}_{1} + b_2{\lambda}_{1}^2\right)}{d_5} = \frac{16\, \varsigma}{d_5}\sqrt{\prod\limits_{j=1}^4 \left(\gamma_j - \lambda_1\right)}, \notag \\
+\varsigma & = \frac{8\lambda_1^2\left(b_0 + b_1 {\lambda}_{1} + b_2{\lambda}_{1}^2\right)}{\prod_{k=1}^4c_k}  = \pm 1, \\
+\chi &= \frac{8\left(b_0 + b_1 {\lambda}_{1} + b_2{\lambda}_{1}^2\right)}{d_5} = \frac{\varsigma\prod_{k=1}^4c_k}{\lambda_1^2d_5}, \notag \\
 \bar{\gamma}_{j} &= \frac{{d}_{5}}{4 \left({\gamma}_{j} - {\lambda}_{1}\right)} + \frac{{b}_{1} + 2 {b}_{2} {\lambda}_{1}}{\chi} - \frac{4}{\chi^{2}}, \notag \\
 {\theta}_{j} &= \frac{b_0 + b_1 {\lambda}_{1} + b_2{\lambda}_{1}^2}{2\left({\gamma}_{j} - {\lambda}_{1}\right)} + \frac{{b}_{1}}{4} + \frac{{b}_{2} {\gamma}_{j}}{2} + \frac{{b}_{2} {\lambda}_{1}}{2} - \frac{1}{\chi}, \quad \sum\limits_{j=1}^{4} \theta_j = 0, \notag \\
 \bar{\kappa}_j &= 2 {\theta}_{j} + \frac{1}{\chi} - {b}_{2} {\gamma}_{j} - \zeta{\left({\mu}_{j} - z_{0}, g_2, g_3\right)}.
@@ -1235,6 +1303,7 @@ The input powers are $(1,8.5,0.4,0.01)$ W and phases are $(0.023,0.65,0.62,1.95)
 The frequency reference is $2\pi c/(1550\,\mathrm{nm})$, with offsets $(-\Omega,\Omega,-3\Omega,3\Omega)$ and $\Omega=2\pi\times100$ GHz.
 The propagation constants are $\beta_j=\tfrac12\beta^{(2)}(\omega_j-\omega_{\rm ref})^2$ with their common mean subtracted, where $\beta^{(2)}=-30\,\mathrm{ps}^2/\mathrm{km}$.
 These choices preserve frequency conservation and give nonzero phase mismatch.
+Tables~\ref{tab:case2-init} and~\ref{tab:case2-physical} list the initial fields and the resulting parameters.
 
 \begin{table}[H]\centering
 \caption{Initial field amplitudes for Figure~\ref*{M-fig:case2-plot1}; $|A_j|^2$ is in watts.}

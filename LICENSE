@@ -1,3 +1,16 @@
+Licensing of this repository
+
+Except as noted below, this repository is dedicated to the public domain under
+CC0 1.0 Universal, reproduced in full below.
+
+Exception: code/notebooks/weierstrass_modified.py is derived from pyweierstrass
+by Stéphane Laurent (https://github.com/stla/pyweierstrass) and is licensed
+under the GNU General Public License, version 3 only (GPL-3.0-only). It is not
+covered by the CC0 dedication. The licence text is in
+code/notebooks/LICENSE-GPL-3.0.txt.
+
+--------------------------------------------------------------------------------
+
 Creative Commons Legal Code
 
 CC0 1.0 Universal

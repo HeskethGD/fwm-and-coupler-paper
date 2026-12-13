@@ -1,3 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# Derived from pyweierstrass by Stéphane Laurent (stla),
+# https://github.com/stla/pyweierstrass, licensed under GPL-3.0-only.
+# Adjustments were made by G. Hesketh in 2024.
+#
+# This file is distributed under the GNU General Public License, version 3 only;
+# see LICENSE-GPL-3.0.txt. It is excluded from the CC0 1.0 dedication that covers
+# the rest of this repository.
+
 from mpmath import jtheta, pi, exp, sqrt, agm, qfrom, mpc, elliprf, im, zeta, polyroots, gamma, isinf
 
 

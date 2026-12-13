@@ -26,7 +26,7 @@ The author is identified as an independent researcher based in the United Kingdo
 
 The publisher template estimates final two-column JOSA B length by multiplying universal-template pages, measured in quarter-page increments, by **60%**. Equation displays, figure sizing and production decisions affect the result. This is a planning estimate, not a production page count.
 
-The current build has **16 main-paper pages** (including references) and **33 supplemental pages**. Applying the 60% rule to all 16 main pages gives an approximate planning estimate of **9.6 published pages**; the final reference page is partially filled.
+The current build has **16 main-paper pages** (including references) and **34 supplemental pages**. Applying the 60% rule to all 16 main pages gives an approximate planning estimate of **9.6 published pages**; the final reference page is partially filled.
 
 ## Figures and calculations
 
@@ -34,7 +34,7 @@ The current build has **16 main-paper pages** (including references) and **33 su
 - `plots/case2_plot_1.pdf`: the physical FWM example in the main paper.
 - `plots/coupler/asymmetric_physical.pdf`: the asymmetric physical-coupler example.
 
-Additional original figure assets are retained under `plots/coupler/`. See `../code/README.md` for the generation commands. The calculation runners export directly to this directory; all 11 historical notebooks remain unchanged.
+Additional original figure assets are retained under `plots/coupler/`. See `../code/README.md` for the generation commands.
 
 Generated manuscript PDFs and auxiliary files are Git-ignored. Template files, manuscript source, bibliography databases and figures are included so this directory builds independently of the archived original papers.
 
